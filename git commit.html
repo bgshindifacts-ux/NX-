@@ -1,0 +1,1087 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NX Admission - Sahi College. Sahi Course. Sahi Career. | Bihar College & Course Portal</title>
+    <meta name="description" content="Bihar's leading college and course admission guidance portal. Find GNM, BSc Nursing, ITI, Polytechnic, BTech, and Degree colleges in Patna, Muzaffarpur, Begusarai, Bhagalpur and across Bihar.">
+    <meta name="keywords" content="Bihar Colleges, Bihar Admission, Bihar Nursing Colleges, GNM Colleges in Bihar, BSc Nursing Colleges in Bihar, ITI Colleges in Bihar, Polytechnic Colleges in Bihar, BTech Colleges in Bihar, College Fees in Bihar, Best Colleges in Bihar">
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            colors: {
+              brand: {
+                50: '#eff6ff',
+                100: '#dbeafe',
+                500: '#3b82f6',
+                600: '#2563eb',
+                700: '#1d4ed8',
+                800: '#1e40af',
+                900: '#1e3a8a',
+                950: '#0f172a',
+              }
+            }
+          }
+        }
+      }
+    </script>
+    
+    <!-- React & Babel -->
+    <script crossorigin src="https://unpkg.com/react@18/umd/react.production.min.js"></script>
+    <script crossorigin src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js"></script>
+    <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <style>
+      body {
+        font-family: 'Plus Jakarta Sans', sans-serif;
+      }
+      .custom-scrollbar::-webkit-scrollbar {
+        width: 6px;
+        height: 6px;
+      }
+      .custom-scrollbar::-webkit-scrollbar-track {
+        background: #f1f5f9;
+      }
+      .custom-scrollbar::-webkit-scrollbar-thumb {
+        background: #cbd5e1;
+        border-radius: 4px;
+      }
+      .glass-effect {
+        background: rgba(255, 255, 255, 0.92);
+        backdrop-filter: blur(12px);
+      }
+      @keyframes pulse-subtle {
+        0%, 100% { opacity: 1; transform: scale(1); }
+        50% { opacity: 0.92; transform: scale(1.02); }
+      }
+      .pulse-btn {
+        animation: pulse-subtle 3s infinite ease-in-out;
+      }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-800 antialiased selection:bg-blue-500 selection:text-white">
+    <div id="root"></div>
+
+    <script type="text/babel">
+      const { useState, useEffect, useMemo } = React;
+
+      // Icon Component Helper
+      const Icon = ({ name, className = "w-5 h-5" }) => {
+        const icons = {
+          search: <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />,
+          filter: <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M3 4a1 1 0 011-1h16a1 1 0 011 1v2.586a1 1 0 01-.293.707l-6.414 6.414a1 1 0 00-.293.707V17l-4 4v-6.586a1 1 0 00-.293-.707L3.293 7.293A1 1 0 013 6.586V4z" />,
+          mapPin: <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" />,
+          graduationCap: <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M12 14l9-5-9-5-9 5 9 5z M12 14l6.16-3.422a12.083 12.083 0 01.665 6.479A11.952 11.952 0 0112 20.055a11.952 11.952 0 01-6.824-2.998 12.078 12.078 0 01.665-6.479L12 14z" />,
+          bookOpen: <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253" />,
+          phone: <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z" />,
+          whatsapp: <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M16.862 16.487a7.83 7.83 0 01-4.862 1.663c-4.336 0-7.85-3.514-7.85-7.85 0-1.758.578-3.38 1.554-4.693L4 2l3.81 1.637A7.807 7.807 0 0112 2.3c4.336 0 7.85 3.514 7.85 7.85 0 1.936-.702 3.708-1.87 5.077l1.02 3.773-3.138-.513z" />,
+          checkCircle: <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />,
+          arrowRight: <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M14 5l7 7m0 0l-7 7m7-7H3" />,
+          close: <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M6 18L18 6M6 6l12 12" />,
+          star: <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M11.049 2.927c.3-.921 1.603-.921 1.902 0l1.519 4.674a1 1 0 00.95.69h4.915c.969 0 1.371 1.24.588 1.81l-3.976 2.888a1 1 0 00-.363 1.118l1.518 4.674c.3.922-.755 1.688-1.538 1.118l-3.976-2.888a1 1 0 00-1.176 0l-3.976 2.888c-.783.57-1.838-.197-1.538-1.118l1.518-4.674a1 1 0 00-.363-1.118l-3.976-2.888c-.784-.57-.38-1.81.588-1.81h4.914a1 1 0 00.951-.69l1.519-4.674z" />,
+          users: <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M12 4.354a4 4 0 110 5.292M15 21H3v-1a6 6 0 0112 0v1zm0 0h6v-1a6 6 0 00-9-5.197M13 7a4 4 0 11-8 0 4 4 0 018 0z" />,
+          building: <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4" />,
+          shield: <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z" />,
+          scale: <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M3 6l3 1m0 0l-3 9a5.002 5.002 0 006.001 0M6 7l3 9M6 7l6-2m6 2l3-1m-3 1l-3 9a5.002 5.002 0 006.001 0M18 7l3 9m-3-9l-6-2m0-2v2m0 16V5m0 16H9m3 0h3" />,
+          menu: <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M4 6h16M4 12h16M4 18h16" />,
+          info: <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />,
+          sparkles: <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M5 3v4M3 5h4M6 17v4m-2-2h4m5-16l2.286 6.857L21 12l-5.714 2.143L13 21l-2.286-6.857L5 12l5.714-2.143L13 3z" />,
+          briefcase: <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M21 13.255A23.931 23.931 0 0112 15c-3.183 0-6.22-.62-9-1.745M16 6V4a2 2 0 00-2-2h-4a2 2 0 00-2 2v2m4 6h.01M5 20h14a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
+        };
+        return (
+          <svg className={className} fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            {icons[name] || icons.info}
+          </svg>
+        );
+      };
+
+      // --- SAMPLE DEMO DATA FOR BIHAR COLLEGES & COURSES ---
+      const BIHAR_DISTRICTS = [
+        "Patna", "Muzaffarpur", "Begusarai", "Bhagalpur", "Gaya", "Darbhanga", 
+        "Purnia", "Madhubani", "Samastipur", "Nalanda", "Vaishali", "Saran", 
+        "Bettiah", "Katihar", "Araria", "Sitamarhi", "Supaul", "Saharsa"
+      ];
+
+      const DEMO_COLLEGES = [
+        {
+          id: "col-1",
+          name: "Patna Institute of Nursing & Health Sciences",
+          logo: "https://images.unsplash.com/photo-1584515979956-d9f6e5d09982?auto=format&fit=crop&w=120&q=80",
+          image: "https://images.unsplash.com/photo-1519494026892-80bbd2d6fd0d?auto=format&fit=crop&w=800&q=80",
+          district: "Patna",
+          city: "Patna",
+          type: "Private",
+          courses: ["GNM", "BSc Nursing", "ANM", "Post Basic BSc Nursing"],
+          feeRange: "₹65,000 - ₹1,10,000 / yr",
+          minFee: 65000,
+          maxFee: 110000,
+          eligibility: "10+2 with PCB (45% Min) / Any stream for GNM",
+          hostel: "Available (Girls & Boys)",
+          admissionMode: "Direct Merit & Bihar Paramedical Exam",
+          entranceExam: "BCECE / Direct Counselling",
+          rating: 4.8,
+          reviewsCount: 142,
+          established: 2011,
+          placementRate: "94%",
+          avgPackage: "₹3.8 LPA",
+          phone: "+91 98765 10001",
+          whatsapp: "919876510001",
+          website: "https://www.patnanursing.demo.edu.in",
+          address: "Bailey Road, Near Gola Road Crossing, Patna, Bihar - 800014",
+          facilities: ["300 Bed Attached Hospital", "Modern Simulation Labs", "AC Classrooms", "Wi-Fi Campus", "Hostel & Mess", "Transport"],
+          overview: "Patna Institute of Nursing & Health Sciences is a premier healthcare education institution in Bihar, recognized by INC (Indian Nursing Council) and BNRC.",
+          documentsRequired: ["10th & 12th Marksheet", "Aadhaar Card", "Transfer Certificate", "Passport Photos (6)"]
+        },
+        {
+          id: "col-2",
+          name: "Muzaffarpur Engineering & Technical Campus",
+          logo: "https://images.unsplash.com/photo-1562774053-701939374585?auto=format&fit=crop&w=120&q=80",
+          image: "https://images.unsplash.com/photo-1562774053-701939374585?auto=format&fit=crop&w=800&q=80",
+          district: "Muzaffarpur",
+          city: "Muzaffarpur",
+          type: "Private",
+          courses: ["BTech", "Polytechnic", "BSc"],
+          feeRange: "₹48,000 - ₹92,000 / yr",
+          minFee: 48000,
+          maxFee: 92000,
+          eligibility: "10+2 PCM (45%) for BTech / 10th for Polytechnic",
+          hostel: "Available (Separate Boys & Girls)",
+          admissionMode: "Entrance + Direct Management Seat",
+          entranceExam: "JEE Main / BCECE / DCECE",
+          rating: 4.6,
+          reviewsCount: 98,
+          established: 2008,
+          placementRate: "86%",
+          avgPackage: "₹4.2 LPA",
+          phone: "+91 98765 10002",
+          whatsapp: "919876510002",
+          website: "https://www.metc-muzaffarpur.demo.edu.in",
+          address: "Kanti Industrial Area, NH-28, Muzaffarpur, Bihar - 842003",
+          facilities: ["CNC & Robotics Lab", "Computer Center", "Library with 25k+ Books", "Sports Complex", "Cafeteria"],
+          overview: "Leading technical hub in North Bihar providing practical engineering education with state-of-the-art workshops.",
+          documentsRequired: ["10th & 12th Certificate", "JEE/DCECE Scorecard", "Aadhaar Card"]
+        },
+        {
+          id: "col-3",
+          name: "Begusarai Government ITI Institute",
+          logo: "https://images.unsplash.com/photo-1581092160607-ee22621dd758?auto=format&fit=crop&w=120&q=80",
+          image: "https://images.unsplash.com/photo-1581092160607-ee22621dd758?auto=format&fit=crop&w=800&q=80",
+          district: "Begusarai",
+          city: "Begusarai",
+          type: "Government",
+          courses: ["ITI"],
+          feeRange: "₹8,500 - ₹15,000 / yr",
+          minFee: 8500,
+          maxFee: 15000,
+          eligibility: "10th Pass (35% Min) / 8th Pass for Welder",
+          hostel: "Available (Boys Only)",
+          admissionMode: "Bihar ITICAT Entrance / State Merit",
+          entranceExam: "ITICAT Exam",
+          rating: 4.7,
+          reviewsCount: 210,
+          established: 1995,
+          placementRate: "88%",
+          avgPackage: "₹2.9 LPA",
+          phone: "+91 98765 10003",
+          whatsapp: "919876510003",
+          website: "https://www.goviti-begusarai.demo.gov.in",
+          address: "Barauni Industrial Area, Begusarai, Bihar - 851112",
+          facilities: ["NCVT Certified Labs", "Heavy Equipment Workshop", "Solar Tech Training"],
+          overview: "Government of Bihar recognized NCVT ITI campus offering top technical trade training with high railway apprenticeship rates.",
+          documentsRequired: ["10th Marksheet", "ITICAT Scorecard", "Residential Certificate"]
+        },
+        {
+          id: "col-4",
+          name: "Government Polytechnic College, Patna",
+          logo: "https://images.unsplash.com/photo-1541829070764-84a7d30dd3f3?auto=format&fit=crop&w=120&q=80",
+          image: "https://images.unsplash.com/photo-1541829070764-84a7d30dd3f3?auto=format&fit=crop&w=800&q=80",
+          district: "Patna",
+          city: "Patna",
+          type: "Government",
+          courses: ["Polytechnic"],
+          feeRange: "₹12,000 - ₹18,000 / yr",
+          minFee: 12000,
+          maxFee: 18000,
+          eligibility: "10th Pass with 35% Marks",
+          hostel: "Available",
+          admissionMode: "BCECE DCECE Counselling",
+          entranceExam: "DCECE",
+          rating: 4.9,
+          reviewsCount: 310,
+          established: 1955,
+          placementRate: "91%",
+          avgPackage: "₹3.5 LPA",
+          phone: "+91 98765 10004",
+          whatsapp: "919876510004",
+          website: "https://www.gppatna7.demo.gov.in",
+          address: "Gulzarbagh, Patna, Bihar - 800007",
+          facilities: ["Central Workshop", "Surveying Instruments Lab", "Auditorium", "Hostels"],
+          overview: "One of the oldest and most prestigious diploma engineering institutions producing top engineers for government & private sector.",
+          documentsRequired: ["10th Marksheet", "DCECE Rank Card", "Category Certificate"]
+        },
+        {
+          id: "col-5",
+          name: "Bhagalpur College of Health & Nursing",
+          logo: "https://images.unsplash.com/photo-1576091160399-112ba8d25d1d?auto=format&fit=crop&w=120&q=80",
+          image: "https://images.unsplash.com/photo-1576091160399-112ba8d25d1d?auto=format&fit=crop&w=800&q=80",
+          district: "Bhagalpur",
+          city: "Bhagalpur",
+          type: "Private",
+          courses: ["GNM", "BSc Nursing", "ANM"],
+          feeRange: "₹52,000 - ₹95,000 / yr",
+          minFee: 52000,
+          maxFee: 95000,
+          eligibility: "10+2 Pass in Science / Arts for GNM",
+          hostel: "Available (Girls Only)",
+          admissionMode: "Direct Counselling & Merit",
+          entranceExam: "Direct Spot Admission",
+          rating: 4.5,
+          reviewsCount: 76,
+          established: 2014,
+          placementRate: "90%",
+          avgPackage: "₹3.2 LPA",
+          phone: "+91 98765 10005",
+          whatsapp: "919876510005",
+          website: "https://www.bchn-bhagalpur.demo.edu.in",
+          address: "Zero Mile, Tilkamanjhi Road, Bhagalpur, Bihar - 812001",
+          facilities: ["In-house Nursing Lab", "Pediatric Dummy Station", "Security & CCTV"],
+          overview: "A premier nursing center empowering women and students in Silk City Bhagalpur with clinical rotations at top hospitals.",
+          documentsRequired: ["12th Board Certificate", "10th Certificate", "Photos"]
+        },
+        {
+          id: "col-6",
+          name: "Gaya Technical & Management Academy",
+          logo: "https://images.unsplash.com/photo-1523240795612-9a054b0db644?auto=format&fit=crop&w=120&q=80",
+          image: "https://images.unsplash.com/photo-1523240795612-9a054b0db644?auto=format&fit=crop&w=800&q=80",
+          district: "Gaya",
+          city: "Gaya",
+          type: "Private",
+          courses: ["BTech", "BSc", "Management"],
+          feeRange: "₹40,000 - ₹85,000 / yr",
+          minFee: 40000,
+          maxFee: 85000,
+          eligibility: "10+2 Science / Commerce / Arts",
+          hostel: "Available",
+          admissionMode: "Direct Admission & Merit List",
+          entranceExam: "Direct Merit",
+          rating: 4.4,
+          reviewsCount: 84,
+          established: 2012,
+          placementRate: "80%",
+          avgPackage: "₹3.6 LPA",
+          phone: "+91 98765 10006",
+          whatsapp: "919876510006",
+          website: "https://www.gtma-gaya.demo.edu.in",
+          address: "Bodhgaya Road, Near MAGADH University, Gaya, Bihar - 824231",
+          facilities: ["Digital Library", "Canteen", "Computer Center", "Hostel"],
+          overview: "Situated close to Bodhgaya, offering undergraduate technical and management degrees designed for current career demands.",
+          documentsRequired: ["12th Marksheet", "10th Marksheet", "Aadhaar Card"]
+        }
+      ];
+
+      const COURSE_DETAILS_DATA = {
+        nursing: {
+          title: "Nursing Courses in Bihar",
+          badge: "High Demand Career",
+          desc: "Bihar is seeing rapid growth in healthcare infrastructure. Nursing diplomas and degrees offer guaranteed clinical placements and high job stability.",
+          courses: [
+            { name: "GNM (General Nursing & Midwifery)", duration: "3 Years", eligibility: "10+2 Pass (40% Marks, Any Stream)", fee: "₹50,000 - ₹95,000 / yr", mode: "Direct / Entrance", seats: "Govt & Private" },
+            { name: "BSc Nursing", duration: "4 Years", eligibility: "10+2 PCB (45% Min with English)", fee: "₹70,000 - ₹1,20,000 / yr", mode: "BCECE / Direct Merit", seats: "Govt & Private" },
+            { name: "ANM (Auxiliary Nurse Midwife)", duration: "2 Years", eligibility: "10+2 Pass (Female Candidates)", fee: "₹35,000 - ₹60,000 / yr", mode: "Direct Merit", seats: "Govt & Private" },
+            { name: "Post Basic BSc Nursing", duration: "2 Years", eligibility: "GNM Pass + BNRC Registration", fee: "₹60,000 - ₹90,000 / yr", mode: "Merit Based", seats: "Private Colleges" },
+            { name: "MSc Nursing", duration: "2 Years", eligibility: "BSc Nursing + 1 Yr Experience", fee: "₹80,000 - ₹1,40,000 / yr", mode: "Entrance / Merit", seats: "Selected Colleges" }
+          ]
+        },
+        iti: {
+          title: "ITI Trades & Vocational Training",
+          badge: "Quick Job Opportunities",
+          desc: "Industrial Training Institutes (ITI) offer NCVT certified technical skills for immediate government & private technical jobs (Railways, BHEL, Tata, etc.).",
+          courses: [
+            { name: "Electrician", duration: "2 Years", eligibility: "10th Pass with Science & Math", fee: "₹12,000 - ₹28,000 / yr", mode: "ITICAT / Direct", seats: "Govt & Private" },
+            { name: "Fitter", duration: "2 Years", eligibility: "10th Pass with Science & Math", fee: "₹12,000 - ₹28,000 / yr", mode: "ITICAT / Direct", seats: "Govt & Private" },
+            { name: "Welder", duration: "1 Year", eligibility: "8th / 10th Pass", fee: "₹10,000 - ₹22,000 / yr", mode: "Direct Merit", seats: "Govt & Private" },
+            { name: "COPA (Computer Operator)", duration: "1 Year", eligibility: "10th Pass Any Stream", fee: "₹15,000 - ₹25,000 / yr", mode: "Direct / Merit", seats: "Govt & Private" },
+            { name: "Mechanic Motor Vehicle", duration: "2 Years", eligibility: "10th Pass", fee: "₹14,000 - ₹30,000 / yr", mode: "Direct / ITICAT", seats: "Govt & Private" }
+          ]
+        },
+        polytechnic: {
+          title: "Polytechnic Engineering Diplomas",
+          badge: "3-Year Engineering Diploma",
+          desc: "Diploma in Engineering enables direct lateral entry into 2nd year BTech and opens Junior Engineer (JE) roles in Government Departments.",
+          courses: [
+            { name: "Civil Engineering Diploma", duration: "3 Years", eligibility: "10th Pass (35% Min)", fee: "₹15,000 - ₹45,000 / yr", mode: "DCECE / Direct", seats: "Govt & Private" },
+            { name: "Mechanical Engineering Diploma", duration: "3 Years", eligibility: "10th Pass (35% Min)", fee: "₹15,000 - ₹45,000 / yr", mode: "DCECE / Direct", seats: "Govt & Private" },
+            { name: "Electrical Engineering Diploma", duration: "3 Years", eligibility: "10th Pass (35% Min)", fee: "₹15,000 - ₹45,000 / yr", mode: "DCECE / Direct", seats: "Govt & Private" },
+            { name: "Computer Science Diploma", duration: "3 Years", eligibility: "10th Pass (35% Min)", fee: "₹18,000 - ₹50,000 / yr", mode: "DCECE / Direct", seats: "Govt & Private" }
+          ]
+        },
+        bsc: {
+          title: "BSc (Bachelor of Science) Programs",
+          badge: "Undergraduate Science Degrees",
+          desc: "Comprehensive science programs with options in pure science, nursing, and computer application across major Bihar universities.",
+          courses: [
+            { name: "BSc Nursing", duration: "4 Years", eligibility: "10+2 PCB (45%)", fee: "₹70,000 - ₹1,20,000 / yr", mode: "Entrance / Merit", seats: "Top Colleges" },
+            { name: "BSc Computer Science", duration: "3 Years", eligibility: "10+2 PCM / Math", fee: "₹25,000 - ₹55,000 / yr", mode: "Direct / Entrance", seats: "Govt & Private" },
+            { name: "BSc Physics / Chemistry / Math", duration: "3 Years", eligibility: "10+2 Science (45%)", fee: "₹12,000 - ₹35,000 / yr", mode: "Merit List", seats: "Govt Universities" }
+          ]
+        },
+        btech: {
+          title: "BTech (Bachelor of Technology)",
+          badge: "4-Year Engineering Degree",
+          desc: "Industry focused engineering programs with specialization in AI, Data Science, Software Engineering, Civil and Electrical.",
+          courses: [
+            { name: "Computer Science & Engineering (CSE)", duration: "4 Years", eligibility: "10+2 PCM (45% Min)", fee: "₹65,000 - ₹1,25,000 / yr", mode: "JEE Main / BCECE / Direct", seats: "Govt & Private" },
+            { name: "Artificial Intelligence & Data Science", duration: "4 Years", eligibility: "10+2 PCM", fee: "₹70,000 - ₹1,30,000 / yr", mode: "JEE / Direct Management", seats: "Private Tech Inst" },
+            { name: "Civil Engineering", duration: "4 Years", eligibility: "10+2 PCM", fee: "₹60,000 - ₹1,10,000 / yr", mode: "JEE / BCECE / Direct", seats: "Govt & Private" }
+          ]
+        }
+      };
+
+      // --- MAIN REACT APPLICATION COMPONENT ---
+      function App() {
+        const [currentView, setCurrentView] = useState('home');
+        const [selectedCourseTab, setSelectedCourseTab] = useState('nursing');
+        const [selectedCollegeModal, setSelectedCollegeModal] = useState(null);
+        
+        // Search & Filter State
+        const [searchQuery, setSearchQuery] = useState('');
+        const [selectedCourseFilter, setSelectedCourseFilter] = useState('ALL');
+        const [selectedDistrictFilter, setSelectedDistrictFilter] = useState('ALL');
+        const [selectedTypeFilter, setSelectedTypeFilter] = useState('ALL');
+        const [maxFeeFilter, setMaxFeeFilter] = useState(150000);
+        const [sortBy, setSortBy] = useState('popular');
+        
+        // Comparison List State
+        const [compareList, setCompareList] = useState([]);
+
+        // Mobile Menu Toggle State
+        const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+
+        // Admission Form State
+        const [leadFormData, setLeadFormData] = useState({
+          name: '',
+          phone: '',
+          district: 'Patna',
+          course: 'GNM Nursing',
+          marks: '',
+          message: ''
+        });
+        const [leadSubmitted, setLeadSubmitted] = useState(false);
+        const [isSubmitting, setIsSubmitting] = useState(false);
+
+        // Filter Logic
+        const filteredColleges = useMemo(() => {
+          return DEMO_COLLEGES.filter(col => {
+            const matchesQuery = searchQuery === '' || 
+              col.name.toLowerCase().includes(searchQuery.toLowerCase()) ||
+              col.district.toLowerCase().includes(searchQuery.toLowerCase()) ||
+              col.courses.some(c => c.toLowerCase().includes(searchQuery.toLowerCase()));
+
+            const matchesCourse = selectedCourseFilter === 'ALL' || col.courses.includes(selectedCourseFilter);
+            const matchesDistrict = selectedDistrictFilter === 'ALL' || col.district === selectedDistrictFilter;
+            const matchesType = selectedTypeFilter === 'ALL' || col.type === selectedTypeFilter;
+            const matchesFee = col.minFee <= maxFeeFilter;
+
+            return matchesQuery && matchesCourse && matchesDistrict && matchesType && matchesFee;
+          }).sort((a, b) => {
+            if (sortBy === 'feeAsc') return a.minFee - b.minFee;
+            if (sortBy === 'rating') return b.rating - a.rating;
+            return b.reviewsCount - a.reviewsCount;
+          });
+        }, [searchQuery, selectedCourseFilter, selectedDistrictFilter, selectedTypeFilter, maxFeeFilter, sortBy]);
+
+        // Search Handlers
+        const handleHeroSearch = (course, district, queryText) => {
+          if (course) setSelectedCourseFilter(course);
+          if (district) setSelectedDistrictFilter(district);
+          if (queryText) setSearchQuery(queryText);
+          setCurrentView('colleges');
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+        };
+
+        const toggleCompare = (college) => {
+          if (compareList.some(c => c.id === college.id)) {
+            setCompareList(compareList.filter(c => c.id !== college.id));
+          } else {
+            if (compareList.length >= 4) {
+              alert("You can compare up to 4 colleges at a time.");
+              return;
+            }
+            setCompareList([...compareList, college]);
+          }
+        };
+
+        const handleLeadSubmit = (e) => {
+          e.preventDefault();
+          if (!leadFormData.name || !leadFormData.phone) {
+            alert("Please fill in your name and phone number.");
+            return;
+          }
+          setIsSubmitting(true);
+          setTimeout(() => {
+            setIsSubmitting(false);
+            setLeadSubmitted(true);
+          }, 800);
+        };
+
+        const getWhatsAppUrl = (msgText) => {
+          const text = encodeURIComponent(msgText || "Hello NX Admission, I want information about college admission in Bihar.");
+          return `https://wa.me/919876543210?text=${text}`;
+        };
+
+        return (
+          <div className="min-h-screen flex flex-col bg-slate-50 relative">
+            
+            {/* ANNOUNCEMENT BAR */}
+            <div className="bg-gradient-to-r from-blue-900 via-indigo-900 to-slate-900 text-white text-xs py-2 px-4">
+              <div className="max-w-7xl mx-auto flex flex-col sm:flex-row justify-between items-center gap-2">
+                <div className="flex items-center gap-2">
+                  <span className="bg-blue-500 text-white text-[10px] font-bold px-2 py-0.5 rounded-full uppercase">Admission 2026</span>
+                  <span className="text-slate-200">Bihar College Guidance & Free Counselling Active</span>
+                </div>
+                <div className="flex items-center gap-4 text-xs font-medium">
+                  <a href="tel:+919876543210" className="hover:text-blue-300 flex items-center gap-1">
+                    <Icon name="phone" className="w-3.5 h-3.5" /> Helpline: +91 98765 43210
+                  </a>
+                  <a href={getWhatsAppUrl("Hello NX Admission, I need immediate admission guidance.")} target="_blank" className="hover:text-emerald-400 flex items-center gap-1 text-emerald-300 font-semibold">
+                    <Icon name="whatsapp" className="w-3.5 h-3.5" /> WhatsApp Help
+                  </a>
+                </div>
+              </div>
+            </div>
+
+            {/* HEADER NAVIGATION BAR */}
+            <header className="sticky top-0 z-40 glass-effect border-b border-slate-200 shadow-sm">
+              <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div className="flex items-center justify-between h-16 sm:h-20">
+                  
+                  {/* LOGO */}
+                  <div 
+                    onClick={() => { setCurrentView('home'); window.scrollTo(0, 0); }} 
+                    className="flex items-center gap-3 cursor-pointer group"
+                  >
+                    <div className="w-10 h-10 sm:w-11 sm:h-11 rounded-xl bg-gradient-to-tr from-blue-700 via-indigo-600 to-cyan-500 text-white flex items-center justify-center font-black text-xl shadow-md">
+                      NX
+                    </div>
+                    <div>
+                      <div className="flex items-center gap-1">
+                        <span className="text-xl sm:text-2xl font-black text-slate-900 tracking-tight">NX</span>
+                        <span className="text-xl sm:text-2xl font-extrabold text-blue-600 tracking-tight">Admission</span>
+                      </div>
+                      <p className="text-[10px] sm:text-[11px] font-semibold text-slate-500 hidden sm:block">
+                        Sahi College. Sahi Course. Sahi Career.
+                      </p>
+                    </div>
+                  </div>
+
+                  {/* DESKTOP NAV LINKS */}
+                  <nav className="hidden lg:flex items-center gap-1">
+                    {[
+                      { id: 'home', label: 'Home' },
+                      { id: 'courses', label: 'Courses' },
+                      { id: 'colleges', label: 'Colleges' },
+                      { id: 'compare', label: 'Compare' },
+                      { id: 'admission', label: 'Admission' },
+                      { id: 'about', label: 'About Us' },
+                      { id: 'contact', label: 'Contact' },
+                    ].map(link => (
+                      <button
+                        key={link.id}
+                        onClick={() => { setCurrentView(link.id); window.scrollTo(0, 0); }}
+                        className={`px-3 py-2 rounded-lg text-sm font-semibold transition-all ${
+                          currentView === link.id 
+                            ? 'text-blue-600 bg-blue-50 font-bold' 
+                            : 'text-slate-700 hover:text-blue-600 hover:bg-slate-100'
+                        }`}
+                      >
+                        {link.label}
+                        {link.id === 'compare' && compareList.length > 0 && (
+                          <span className="ml-1 px-1.5 py-0.5 text-xs bg-blue-600 text-white rounded-full">
+                            {compareList.length}
+                          </span>
+                        )}
+                      </button>
+                    ))}
+                  </nav>
+
+                  {/* RIGHT ACTION BUTTON */}
+                  <div className="hidden sm:flex items-center gap-3">
+                    <button
+                      onClick={() => { setCurrentView('colleges'); window.scrollTo(0, 0); }}
+                      className="px-4 py-2.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-bold text-sm shadow-md flex items-center gap-2"
+                    >
+                      <Icon name="search" className="w-4 h-4" />
+                      Find College
+                    </button>
+                  </div>
+
+                  {/* MOBILE MENU TOGGLE */}
+                  <div className="flex sm:hidden items-center gap-2">
+                    <button
+                      onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
+                      className="p-2 text-slate-700 hover:text-blue-600 rounded-lg hover:bg-slate-100"
+                    >
+                      <Icon name={mobileMenuOpen ? "close" : "menu"} className="w-6 h-6" />
+                    </button>
+                  </div>
+
+                </div>
+              </div>
+
+              {/* MOBILE NAVIGATION DRAWER */}
+              {mobileMenuOpen && (
+                <div className="lg:hidden bg-white border-b border-slate-200 px-4 pt-2 pb-6 space-y-2 shadow-xl">
+                  {[
+                    { id: 'home', label: 'Home' },
+                    { id: 'courses', label: 'Courses Explorer' },
+                    { id: 'colleges', label: 'College Directory' },
+                    { id: 'compare', label: `Compare Colleges (${compareList.length})` },
+                    { id: 'admission', label: 'Admission Guidance' },
+                    { id: 'about', label: 'About NX Admission' },
+                    { id: 'contact', label: 'Contact Us' },
+                  ].map(item => (
+                    <button
+                      key={item.id}
+                      onClick={() => {
+                        setCurrentView(item.id);
+                        setMobileMenuOpen(false);
+                        window.scrollTo(0, 0);
+                      }}
+                      className={`w-full text-left px-3 py-2.5 rounded-xl font-semibold text-sm ${
+                        currentView === item.id ? 'bg-blue-600 text-white font-bold' : 'text-slate-700 hover:bg-slate-100'
+                      }`}
+                    >
+                      {item.label}
+                    </button>
+                  ))}
+                </div>
+              )}
+            </header>
+
+            {/* MAIN CONTENT VIEW */}
+            <main className="flex-grow">
+              
+              {/* ================= HOMEPAGE VIEW ================= */}
+              {currentView === 'home' && (
+                <div>
+                  
+                  {/* HERO SECTION */}
+                  <section className="relative bg-slate-900 text-white py-12 lg:py-20 overflow-hidden">
+                    <div className="absolute inset-0 bg-gradient-to-br from-blue-900 via-indigo-950 to-slate-950 opacity-95"></div>
+                    
+                    <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                      <div className="text-center max-w-3xl mx-auto space-y-4">
+                        <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-blue-500/20 border border-blue-400/30 text-blue-300 text-xs sm:text-sm font-semibold">
+                          <Icon name="sparkles" className="w-4 h-4 text-cyan-400" />
+                          <span>Bihar's Most Trusted College & Admission Platform</span>
+                        </div>
+                        <h1 className="text-3xl sm:text-5xl lg:text-6xl font-black text-white tracking-tight leading-tight">
+                          Find the Right College for Your <span className="bg-gradient-to-r from-blue-400 via-cyan-300 to-indigo-300 bg-clip-text text-transparent">Future</span>
+                        </h1>
+                        <p className="text-slate-300 text-base sm:text-lg font-normal max-w-2xl mx-auto">
+                          Compare colleges, courses, fees and admission information — all in one place with verified guidance for Bihar students.
+                        </p>
+                      </div>
+
+                      {/* HERO SMART SEARCH BAR */}
+                      <div className="mt-8 lg:mt-12 bg-white p-4 sm:p-6 rounded-3xl shadow-2xl border border-white/20 text-slate-800 max-w-5xl mx-auto">
+                        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
+                          
+                          <div>
+                            <label className="block text-xs font-bold text-slate-500 uppercase tracking-wider mb-1.5">Course Category</label>
+                            <select
+                              value={selectedCourseFilter}
+                              onChange={(e) => setSelectedCourseFilter(e.target.value)}
+                              className="w-full bg-slate-50 border border-slate-200 rounded-xl px-3 py-2.5 text-slate-800 text-sm font-medium focus:ring-2 focus:ring-blue-600 focus:outline-none"
+                            >
+                              <option value="ALL">All Course Categories</option>
+                              <option value="GNM">GNM Nursing</option>
+                              <option value="BSc Nursing">BSc Nursing</option>
+                              <option value="ANM">ANM Nursing</option>
+                              <option value="ITI">ITI Trades</option>
+                              <option value="Polytechnic">Polytechnic Engineering</option>
+                              <option value="BTech">BTech / BE</option>
+                              <option value="BSc">BSc Science</option>
+                            </select>
+                          </div>
+
+                          <div>
+                            <label className="block text-xs font-bold text-slate-500 uppercase tracking-wider mb-1.5">District in Bihar</label>
+                            <select
+                              value={selectedDistrictFilter}
+                              onChange={(e) => setSelectedDistrictFilter(e.target.value)}
+                              className="w-full bg-slate-50 border border-slate-200 rounded-xl px-3 py-2.5 text-slate-800 text-sm font-medium focus:ring-2 focus:ring-blue-600 focus:outline-none"
+                            >
+                              <option value="ALL">All Bihar Districts</option>
+                              {BIHAR_DISTRICTS.map(dist => (
+                                <option key={dist} value={dist}>{dist}</option>
+                              ))}
+                            </select>
+                          </div>
+
+                          <div>
+                            <label className="block text-xs font-bold text-slate-500 uppercase tracking-wider mb-1.5">Search Query</label>
+                            <input
+                              type="text"
+                              placeholder="e.g. Muzaffarpur, Nursing..."
+                              value={searchQuery}
+                              onChange={(e) => setSearchQuery(e.target.value)}
+                              className="w-full bg-slate-50 border border-slate-200 rounded-xl px-3 py-2.5 text-slate-800 text-sm font-medium focus:ring-2 focus:ring-blue-600 focus:outline-none"
+                            />
+                          </div>
+
+                          <div className="flex items-end">
+                            <button
+                              onClick={() => {
+                                setCurrentView('colleges');
+                                window.scrollTo(0, 0);
+                              }}
+                              className="w-full py-2.5 bg-gradient-to-r from-blue-600 to-indigo-600 hover:from-blue-700 hover:to-indigo-700 text-white font-extrabold text-sm rounded-xl shadow-lg flex items-center justify-center gap-2"
+                            >
+                              <Icon name="search" className="w-4 h-4" />
+                              Find Colleges
+                            </button>
+                          </div>
+
+                        </div>
+                      </div>
+
+                      {/* QUICK COURSE BADGES */}
+                      <div className="mt-8 max-w-5xl mx-auto flex flex-wrap items-center justify-center gap-2">
+                        <span className="text-xs font-semibold text-slate-400 mr-2">Quick Search:</span>
+                        {[
+                          "Nursing", "BSc", "GNM", "BTech", "Polytechnic", "ITI", 
+                          "Medical", "Paramedical", "Management", "Arts", "Science", "Commerce"
+                        ].map(tag => (
+                          <button
+                            key={tag}
+                            onClick={() => handleHeroSearch(tag.includes('Nursing') || tag === 'GNM' ? tag : '', '', tag)}
+                            className="px-3 py-1.5 rounded-full bg-white/10 hover:bg-white/20 border border-white/15 text-slate-200 text-xs font-medium transition"
+                          >
+                            {tag}
+                          </button>
+                        ))}
+                      </div>
+
+                    </div>
+                  </section>
+
+                  {/* BIHAR FOCUS SECTION */}
+                  <section className="py-12 bg-white border-b border-slate-200">
+                    <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                      <div className="text-center max-w-2xl mx-auto mb-8">
+                        <span className="text-xs font-extrabold text-blue-600 uppercase tracking-widest">Bihar Region Coverage</span>
+                        <h2 className="text-2xl sm:text-3xl font-black text-slate-900 mt-1">Find Colleges Across Bihar</h2>
+                        <p className="text-slate-600 text-sm mt-2">
+                          Explore top government and private colleges in major districts of Bihar with updated fee details and direct guidance.
+                        </p>
+                      </div>
+
+                      <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6 gap-3 sm:gap-4">
+                        {BIHAR_DISTRICTS.map(district => {
+                          const count = DEMO_COLLEGES.filter(c => c.district === district).length;
+                          return (
+                            <div
+                              key={district}
+                              onClick={() => handleHeroSearch('', district, '')}
+                              className="group p-3.5 rounded-2xl bg-slate-50 border border-slate-200/80 hover:border-blue-500 hover:bg-blue-50/50 transition cursor-pointer text-center"
+                            >
+                              <div className="w-8 h-8 rounded-full bg-blue-100 text-blue-700 mx-auto flex items-center justify-center font-bold text-xs">
+                                <Icon name="mapPin" className="w-4 h-4 text-blue-600" />
+                              </div>
+                              <h3 className="text-slate-900 font-bold text-sm mt-2 group-hover:text-blue-700">{district}</h3>
+                              <span className="text-[11px] font-semibold text-slate-500">
+                                {count > 0 ? `${count}+ Institutes` : 'Dist. Listed'}
+                              </span>
+                            </div>
+                          );
+                        })}
+                      </div>
+                    </div>
+                  </section>
+
+                  {/* FEATURED COLLEGES DIRECTORY PREVIEW */}
+                  <section className="py-12 bg-white">
+                    <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                      <div className="flex flex-col sm:flex-row sm:items-end justify-between mb-8 gap-4">
+                        <div>
+                          <span className="text-xs font-extrabold text-blue-600 uppercase tracking-widest">Verified Campuses</span>
+                          <h2 className="text-2xl sm:text-3xl font-black text-slate-900 mt-1">Featured Colleges in Bihar</h2>
+                          <p className="text-slate-600 text-sm">Top rated government & private institutions with active admissions.</p>
+                        </div>
+                        <button
+                          onClick={() => { setCurrentView('colleges'); window.scrollTo(0, 0); }}
+                          className="px-4 py-2 rounded-xl bg-blue-50 text-blue-700 font-bold text-sm hover:bg-blue-100 transition flex items-center gap-1.5"
+                        >
+                          Browse All Colleges <Icon name="arrowRight" className="w-4 h-4" />
+                        </button>
+                      </div>
+
+                      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                        {DEMO_COLLEGES.slice(0, 6).map(college => (
+                          <div 
+                            key={college.id}
+                            className="bg-slate-50 rounded-2xl border border-slate-200 overflow-hidden shadow-sm hover:shadow-xl transition-all flex flex-col justify-between"
+                          >
+                            <div>
+                              <div className="relative h-44 overflow-hidden bg-slate-200">
+                                <img 
+                                  src={college.image} 
+                                  alt={college.name} 
+                                  className="w-full h-full object-cover hover:scale-105 transition duration-500" 
+                                />
+                                <div className="absolute top-3 left-3">
+                                  <span className={`text-[11px] font-extrabold px-2.5 py-1 rounded-full uppercase text-white ${
+                                    college.type === 'Government' ? 'bg-emerald-600' : 'bg-blue-600'
+                                  }`}>
+                                    {college.type}
+                                  </span>
+                                </div>
+                                <div className="absolute top-3 right-3 bg-white/90 px-2.5 py-1 rounded-full text-slate-900 font-bold text-xs flex items-center gap-1">
+                                  <Icon name="star" className="w-3.5 h-3.5 text-amber-500 fill-amber-500" />
+                                  <span>{college.rating}</span>
+                                </div>
+                              </div>
+
+                              <div className="p-5 space-y-3">
+                                <h3 
+                                  onClick={() => setSelectedCollegeModal(college)}
+                                  className="font-extrabold text-slate-900 text-lg hover:text-blue-600 transition cursor-pointer"
+                                >
+                                  {college.name}
+                                </h3>
+
+                                <div className="flex items-center gap-1 text-xs text-slate-500 font-medium">
+                                  <Icon name="mapPin" className="w-3.5 h-3.5 text-blue-600" />
+                                  <span>{college.city}, {college.district}</span>
+                                </div>
+
+                                <div className="flex flex-wrap gap-1">
+                                  {college.courses.map((crs, i) => (
+                                    <span key={i} className="text-[11px] font-semibold px-2 py-0.5 rounded bg-blue-100 text-blue-800">
+                                      {crs}
+                                    </span>
+                                  ))}
+                                </div>
+
+                                <div className="space-y-1.5 text-xs text-slate-600 pt-2 border-t border-slate-200">
+                                  <div className="flex justify-between">
+                                    <span className="text-slate-500 font-medium">Approx Fees:</span>
+                                    <span className="font-extrabold text-slate-900">{college.feeRange}</span>
+                                  </div>
+                                </div>
+                              </div>
+                            </div>
+
+                            <div className="p-4 bg-white border-t border-slate-200 flex items-center justify-between gap-2">
+                              <button
+                                onClick={() => toggleCompare(college)}
+                                className={`text-xs font-bold px-2.5 py-2 rounded-xl transition ${
+                                  compareList.some(c => c.id === college.id)
+                                    ? 'bg-blue-600 text-white'
+                                    : 'bg-slate-100 text-slate-700 hover:bg-slate-200'
+                                }`}
+                              >
+                                {compareList.some(c => c.id === college.id) ? '✓ Compared' : '+ Compare'}
+                              </button>
+
+                              <button
+                                onClick={() => setSelectedCollegeModal(college)}
+                                className="text-xs font-bold px-3 py-2 rounded-xl bg-blue-50 text-blue-700 hover:bg-blue-100 transition"
+                              >
+                                Details
+                              </button>
+                            </div>
+                          </div>
+                        ))}
+                      </div>
+                    </div>
+                  </section>
+
+                </div>
+              )}
+
+              {/* ================= COURSE EXPLORER VIEW ================= */}
+              {currentView === 'courses' && (
+                <div className="py-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                  <div className="text-center max-w-2xl mx-auto mb-8">
+                    <span className="text-xs font-extrabold text-blue-600 uppercase tracking-widest">Course Directory</span>
+                    <h1 className="text-3xl font-black text-slate-900 mt-1">Explore Bihar Courses & Diplomas</h1>
+                  </div>
+
+                  <div className="flex items-center justify-center flex-wrap gap-2 mb-8">
+                    {[
+                      { id: 'nursing', label: '1. Nursing' },
+                      { id: 'iti', label: '2. ITI Trades' },
+                      { id: 'polytechnic', label: '3. Polytechnic' },
+                      { id: 'bsc', label: '4. BSc Programs' },
+                      { id: 'btech', label: '5. BTech Engineering' }
+                    ].map(tab => (
+                      <button
+                        key={tab.id}
+                        onClick={() => setSelectedCourseTab(tab.id)}
+                        className={`px-5 py-2.5 rounded-xl font-extrabold text-sm transition ${
+                          selectedCourseTab === tab.id
+                            ? 'bg-blue-600 text-white shadow-md'
+                            : 'bg-white text-slate-700 border border-slate-200 hover:bg-slate-100'
+                        }`}
+                      >
+                        {tab.label}
+                      </button>
+                    ))}
+                  </div>
+
+                  {COURSE_DETAILS_DATA[selectedCourseTab] && (
+                    <div className="space-y-6">
+                      <div className="bg-gradient-to-r from-blue-900 to-indigo-900 text-white p-6 sm:p-8 rounded-3xl shadow-lg">
+                        <span className="bg-blue-500 text-white text-xs font-extrabold px-3 py-1 rounded-full uppercase">
+                          {COURSE_DETAILS_DATA[selectedCourseTab].badge}
+                        </span>
+                        <h2 className="text-2xl sm:text-3xl font-black mt-3">
+                          {COURSE_DETAILS_DATA[selectedCourseTab].title}
+                        </h2>
+                        <p className="text-slate-300 text-sm mt-2 max-w-3xl">
+                          {COURSE_DETAILS_DATA[selectedCourseTab].desc}
+                        </p>
+                      </div>
+
+                      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                        {COURSE_DETAILS_DATA[selectedCourseTab].courses.map((crs, index) => (
+                          <div key={index} className="bg-white rounded-2xl border border-slate-200 p-6 shadow-sm flex flex-col justify-between space-y-4">
+                            <div>
+                              <span className="text-[10px] font-extrabold px-2.5 py-0.5 bg-blue-100 text-blue-800 rounded uppercase">
+                                {crs.duration}
+                              </span>
+                              <h3 className="text-lg font-black text-slate-900 mt-2">{crs.name}</h3>
+
+                              <div className="space-y-2 mt-4 text-xs text-slate-600">
+                                <div className="p-2.5 bg-slate-50 rounded-xl">
+                                  <span className="font-bold text-slate-500 block text-[10px] uppercase">Eligibility</span>
+                                  <span className="font-semibold text-slate-800">{crs.eligibility}</span>
+                                </div>
+                                <div className="p-2.5 bg-slate-50 rounded-xl">
+                                  <span className="font-bold text-slate-500 block text-[10px] uppercase">Approx Fee Range</span>
+                                  <span className="font-black text-slate-900">{crs.fee}</span>
+                                </div>
+                              </div>
+                            </div>
+
+                            <button
+                              onClick={() => handleHeroSearch(crs.name.split(' ')[0], '', crs.name)}
+                              className="w-full py-2.5 bg-blue-50 hover:bg-blue-600 hover:text-white text-blue-700 font-bold text-xs rounded-xl transition flex items-center justify-center gap-2"
+                            >
+                              <span>Find Colleges</span>
+                              <Icon name="arrowRight" className="w-3.5 h-3.5" />
+                            </button>
+                          </div>
+                        ))}
+                      </div>
+                    </div>
+                  )}
+                </div>
+              )}
+
+              {/* ================= COLLEGE DIRECTORY VIEW ================= */}
+              {currentView === 'colleges' && (
+                <div className="py-8 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                  <div className="bg-slate-900 text-white p-6 sm:p-8 rounded-3xl mb-8 shadow-xl">
+                    <h1 className="text-2xl sm:text-3xl font-black">College Directory Search</h1>
+                    <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 mt-4">
+                      <input
+                        type="text"
+                        placeholder="Search college name or district..."
+                        value={searchQuery}
+                        onChange={(e) => setSearchQuery(e.target.value)}
+                        className="bg-slate-800 border border-slate-700 text-white rounded-xl px-3 py-2 text-xs focus:ring-2 focus:ring-blue-500 focus:outline-none"
+                      />
+                      <select
+                        value={selectedCourseFilter}
+                        onChange={(e) => setSelectedCourseFilter(e.target.value)}
+                        className="bg-slate-800 border border-slate-700 text-white rounded-xl px-3 py-2 text-xs focus:ring-2 focus:ring-blue-500 focus:outline-none"
+                      >
+                        <option value="ALL">All Courses</option>
+                        <option value="GNM">GNM Nursing</option>
+                        <option value="BSc Nursing">BSc Nursing</option>
+                        <option value="ITI">ITI Trades</option>
+                        <option value="Polytechnic">Polytechnic</option>
+                        <option value="BTech">BTech</option>
+                      </select>
+                      <select
+                        value={selectedDistrictFilter}
+                        onChange={(e) => setSelectedDistrictFilter(e.target.value)}
+                        className="bg-slate-800 border border-slate-700 text-white rounded-xl px-3 py-2 text-xs focus:ring-2 focus:ring-blue-500 focus:outline-none"
+                      >
+                        <option value="ALL">All Districts</option>
+                        {BIHAR_DISTRICTS.map(d => <option key={d} value={d}>{d}</option>)}
+                      </select>
+                      <select
+                        value={sortBy}
+                        onChange={(e) => setSortBy(e.target.value)}
+                        className="bg-slate-800 border border-slate-700 text-white rounded-xl px-3 py-2 text-xs focus:ring-2 focus:ring-blue-500 focus:outline-none"
+                      >
+                        <option value="popular">Most Popular</option>
+                        <option value="feeAsc">Lowest Fees</option>
+                        <option value="rating">Highest Rating</option>
+                      </select>
+                    </div>
+                  </div>
+
+                  <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                    {filteredColleges.map(college => (
+                      <div key={college.id} className="bg-white rounded-2xl border border-slate-200 overflow-hidden shadow-sm flex flex-col justify-between">
+                        <div className="p-5">
+                          <h3 onClick={() => setSelectedCollegeModal(college)} className="font-extrabold text-slate-900 text-lg hover:text-blue-600 cursor-pointer">
+                            {college.name}
+                          </h3>
+                          <p className="text-xs text-slate-500 mt-1">{college.city}, {college.district}</p>
+                          <p className="text-xs font-bold text-slate-900 mt-2">{college.feeRange}</p>
+                        </div>
+                        <div className="p-4 bg-slate-50 border-t border-slate-200 flex justify-between gap-2">
+                          <button onClick={() => toggleCompare(college)} className="text-xs font-bold px-3 py-2 rounded-xl bg-white border border-slate-200">
+                            {compareList.some(c => c.id === college.id) ? '✓ Added' : '+ Compare'}
+                          </button>
+                          <button onClick={() => setSelectedCollegeModal(college)} className="text-xs font-bold px-3 py-2 rounded-xl bg-blue-600 text-white">
+                            View Details
+                          </button>
+                        </div>
+                      </div>
+                    ))}
+                  </div>
+                </div>
+              )}
+
+              {/* ================= COLLEGE COMPARISON VIEW ================= */}
+              {currentView === 'compare' && (
+                <div className="py-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                  <h1 className="text-3xl font-black text-slate-900 text-center mb-8">College Comparison Matrix</h1>
+                  {compareList.length > 0 ? (
+                    <div className="overflow-x-auto bg-white rounded-3xl border border-slate-200 shadow-lg">
+                      <table className="w-full text-left border-collapse min-w-[600px]">
+                        <thead>
+                          <tr className="bg-slate-900 text-white">
+                            <th className="p-4 text-xs font-black uppercase">Attribute</th>
+                            {compareList.map(c => (
+                              <th key={c.id} className="p-4 text-sm font-extrabold">{c.name}</th>
+                            ))}
+                          </tr>
+                        </thead>
+                        <tbody className="divide-y divide-slate-200 text-xs">
+                          <tr>
+                            <td className="p-4 font-bold bg-slate-50">Location</td>
+                            {compareList.map(c => <td key={c.id} className="p-4">{c.city}, {c.district}</td>)}
+                          </tr>
+                          <tr>
+                            <td className="p-4 font-bold bg-slate-50">Approx Fees</td>
+                            {compareList.map(c => <td key={c.id} className="p-4 font-extrabold">{c.feeRange}</td>)}
+                          </tr>
+                          <tr>
+                            <td className="p-4 font-bold bg-slate-50">Placement Rate</td>
+                            {compareList.map(c => <td key={c.id} className="p-4 font-bold text-emerald-700">{c.placementRate}</td>)}
+                          </tr>
+                        </tbody>
+                      </table>
+                    </div>
+                  ) : (
+                    <p className="text-center text-slate-500">No colleges selected for comparison.</p>
+                  )}
+                </div>
+              )}
+
+              {/* ================= ADMISSION & ABOUT VIEWS ================= */}
+              {currentView === 'admission' && (
+                <div className="py-10 max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+                  <h1 className="text-3xl font-black text-slate-900 mb-6">Admission Guidance 2026</h1>
+                  <form onSubmit={handleLeadSubmit} className="bg-white p-6 rounded-3xl border border-slate-200 shadow-xl space-y-4 text-xs">
+                    <input
+                      type="text"
+                      required
+                      placeholder="Student Full Name *"
+                      value={leadFormData.name}
+                      onChange={(e) => setLeadFormData({ ...leadFormData, name: e.target.value })}
+                      className="w-full p-3 bg-slate-50 border rounded-xl"
+                    />
+                    <input
+                      type="tel"
+                      required
+                      placeholder="Mobile / WhatsApp Number *"
+                      value={leadFormData.phone}
+                      onChange={(e) => setLeadFormData({ ...leadFormData, phone: e.target.value })}
+                      className="w-full p-3 bg-slate-50 border rounded-xl"
+                    />
+                    <button type="submit" className="w-full py-3 bg-blue-600 text-white font-extrabold rounded-xl shadow">
+                      Get Admission Guidance
+                    </button>
+                  </form>
+                </div>
+              )}
+
+              {currentView === 'about' && (
+                <div className="py-12 max-w-4xl mx-auto px-4 text-center space-y-4">
+                  <h1 className="text-3xl font-black text-slate-900">NX Admission</h1>
+                  <p className="text-slate-600 text-sm">"Sahi College. Sahi Course. Sahi Career."</p>
+                </div>
+              )}
+
+              {currentView === 'contact' && (
+                <div className="py-12 max-w-4xl mx-auto px-4 text-center space-y-4">
+                  <h1 className="text-3xl font-black text-slate-900">Contact Patna Office</h1>
+                  <p className="text-slate-600 text-sm">Bailey Road, Patna, Bihar | Phone: +91 98765 43210</p>
+                </div>
+              )}
+
+            </main>
+
+            {/* MODAL VIEW */}
+            {selectedCollegeModal && (
+              <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/80 backdrop-blur-sm">
+                <div className="bg-white rounded-3xl max-w-2xl w-full p-6 space-y-4 shadow-2xl relative">
+                  <button onClick={() => setSelectedCollegeModal(null)} className="absolute top-4 right-4 p-2 bg-slate-100 rounded-full">
+                    <Icon name="close" className="w-5 h-5" />
+                  </button>
+                  <h2 className="text-xl font-black text-slate-900">{selectedCollegeModal.name}</h2>
+                  <p className="text-xs text-slate-600">{selectedCollegeModal.overview}</p>
+                  <p className="text-xs font-bold text-blue-600">{selectedCollegeModal.feeRange}</p>
+                </div>
+              </div>
+            )}
+
+            {/* FLOATING WHATSAPP BUTTON */}
+            <a
+              href={getWhatsAppUrl("Hello NX Admission, I want information about college admission in Bihar.")}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="fixed bottom-6 right-6 z-40 bg-emerald-500 hover:bg-emerald-600 text-white p-3.5 rounded-full shadow-2xl pulse-btn"
+            >
+              <Icon name="whatsapp" className="w-7 h-7" />
+            </a>
+
+            {/* DISCLAIMER BANNER */}
+            <div className="bg-amber-500/10 border-t border-amber-500/20 py-3 px-4 text-center text-amber-900 text-xs">
+              <strong>Disclaimer:</strong> Information shown on NX Admission includes sample demo data for preview. Verify details on official college websites before applying.
+            </div>
+
+            {/* FOOTER */}
+            <footer className="bg-slate-950 text-slate-400 text-xs py-10">
+              <div className="max-w-7xl mx-auto px-4 text-center space-y-2">
+                <p className="text-white font-extrabold text-sm">NX Admission</p>
+                <p>© 2026 NX Admission. All Rights Reserved.</p>
+              </div>
+            </footer>
+
+          </div>
+        );
+      }
+
+      ReactDOM.createRoot(document.getElementById('root')).render(<App />);
+    </script>
+</body>
+</html>
